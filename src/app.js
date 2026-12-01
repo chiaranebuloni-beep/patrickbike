@@ -125,40 +125,53 @@
       }
       return Math.min(...taglia.split('/').map(t => Math.abs(TAGLIE.indexOf(t) - i)));
     };
-    const gruppi = $$('.trova-gruppo', trova);
+    const QUANTE = 3;
+    const gruppi = $$('.idee-gruppo', trova), idee = $('.trova-idee', trova), attesa = $('.trova-attesa', trova);
+    let mostrate = false;
     const applica = muovi => {
       const i = indice(), telaio = telai[scelta.terreno]?.[i];
       $('.altezza-numero span', trova).textContent = scelta.altezza;
       $('.altezza-taglia strong', trova).textContent = TAGLIE[i] + (telaio ? ` · telaio ${telaio}` : '');
       const esito = [], mosse = [];
       gruppi.forEach(g => {
-        const stato = g.dataset.gruppo, lista = $('.trova-lista', g);
+        const stato = g.dataset.gruppo, nome = stato === 'nuova' ? 'nuove' : 'usate';
         g.hidden = !!scelta.stato && scelta.stato !== stato;
-        const viste = [];
-        $$('.trovata', g).forEach(r => {
-          const ok = r.dataset.cat === scelta.terreno;
-          r.hidden = !ok;
-          if (!ok) return;
-          const d = stato === 'usata' ? scarto(r.dataset.taglia, i) : null;
-          const nota = $('.misura', r);
-          nota.textContent = stato === 'nuova' ? 'Taglie in negozio' : d === 0 ? `La tua taglia: ${r.dataset.taglia}` : d === null ? 'Taglia da verificare' : `Taglia ${r.dataset.taglia}: ${d === 1 ? 'vicina alla tua' : 'diversa dalla tua'}`;
-          nota.dataset.esito = d === 0 ? 'giusta' : '';
-          r.style.order = d === null ? 9 : d; // prima la taglia giusta
-          viste.push(r);
+        const tutte = $$('.idea', g).filter(a => a.dataset.cat === scelta.terreno);
+        // nell'usato si propongono solo la taglia giusta o quella vicina
+        const adatte = tutte.map(a => ({ a, d: stato === 'usata' ? scarto(a.dataset.taglia, i) : 0 }))
+          .filter(x => x.d === null || x.d <= 1)
+          .sort((x, y) => (x.d ?? 1.5) - (y.d ?? 1.5))
+          .slice(0, QUANTE);
+        $$('.idea', g).forEach(a => a.hidden = true);
+        adatte.forEach(({ a, d }, k) => {
+          a.hidden = false; a.style.order = k;
+          const nota = $('em', a);
+          nota.textContent = stato === 'nuova' ? 'Taglie in negozio' : d === 0 ? `La tua taglia: ${a.dataset.taglia}` : d === null ? 'Taglia da verificare' : `Taglia ${a.dataset.taglia}, vicina`;
+          nota.dataset.esito = stato === 'usata' && d === 0 ? 'giusta' : '';
         });
-        $(':scope > h3 b', g).textContent = viste.length;
-        $(':scope > h3 span', g).textContent = stato === 'nuova' ? (viste.length === 1 ? 'Nuova' : 'Nuove') : (viste.length === 1 ? 'Usata' : 'Usate');
-        $('.trova-vuoto', g).hidden = viste.length > 0;
-        lista.hidden = !viste.length;
-        // l'elenco riparte sempre dalla prima (il browser altrimenti resta sulla bici di prima)
-        lista.scrollLeft = 0; requestAnimationFrame(() => lista.scrollLeft = 0);
-        if (!g.hidden) { esito.push($(':scope > h3', g).textContent.trim().toLowerCase()); mosse.push(...viste.sort((a, b) => a.style.order - b.style.order)); }
+        const link = $('.idee-tutte', g);
+        link.hidden = !tutte.length;
+        link.href = `${g.dataset.pagina}?cat=${scelta.terreno}`;
+        link.textContent = tutte.length === 1 ? 'Vedi la scheda in elenco' : `Vedi tutte le ${tutte.length}`;
+        const vuoto = $('.idee-vuoto', g);
+        vuoto.hidden = adatte.length > 0;
+        vuoto.textContent = tutte.length ? `Tra le ${nome} in elenco nessuna è della tua taglia.` : `Nessuna bici ${stato} in elenco per questa scelta: chiedici in negozio.`;
+        if (!g.hidden) { esito.push(`${adatte.length} ${nome}`); mosse.push(...adatte.map(x => x.a)); }
       });
-      $('#trova-esito').textContent = esito.join(', ');
       $$('[data-terreno]', trova).forEach(b => b.setAttribute('aria-pressed', b.dataset.terreno === scelta.terreno));
       $$('button[data-stato]', trova).forEach(b => b.setAttribute('aria-pressed', b.dataset.stato === scelta.stato));
-      if (muovi && animato) gsap.fromTo(mosse, { x: 60, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: .5, stagger: .05, ease: 'power3.out', overwrite: true });
+      if (!mostrate) return;
+      $('#trova-esito').textContent = 'Idee per te: ' + esito.join(', ');
+      if (muovi && animato) gsap.fromTo(mosse, { y: 26, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .45, stagger: .06, ease: 'power3.out', overwrite: true });
     };
+    // le idee compaiono quando si preme il pulsante; poi seguono le risposte
+    idee.hidden = true; attesa.hidden = false;
+    $('.trova-vai', trova).addEventListener('click', () => {
+      mostrate = true; idee.hidden = false; attesa.hidden = true;
+      applica(true);
+      animato && ScrollTrigger.refresh(); // prima di scorrere: il ricalcolo fermerebbe lo scorrimento
+      if (matchMedia('(max-width: 900px)').matches) $('#idee').scrollIntoView({ behavior: calmo ? 'auto' : 'smooth' });
+    });
     $$('[data-terreno]', trova).forEach(b => b.addEventListener('click', () => { scelta.terreno = b.dataset.terreno; applica(true); }));
     $$('button[data-stato]', trova).forEach(b => b.addEventListener('click', () => { scelta.stato = b.dataset.stato; applica(true); }));
     $('#altezza').addEventListener('input', e => { scelta.altezza = +e.target.value; applica(false); });
@@ -271,7 +284,7 @@
     const slide = $$('.slide', sez);
     const corsa = () => pista.scrollWidth - sez.clientWidth;
     const orizz = gsap.to(pista, { x: () => -corsa(), ease: 'none', scrollTrigger: {
-      trigger: sez, start: 'top top', end: () => '+=' + corsa(), pin: true, scrub: .6, invalidateOnRefresh: true, anticipatePin: 1,
+      trigger: sez, start: 'top top', end: () => '+=' + corsa(), pin: true, scrub: .6, invalidateOnRefresh: true, anticipatePin: 1, refreshPriority: 1, // va calcolata prima di tutto ciò che sta sotto
       onUpdate: s => {
         barra.style.transform = `scaleX(${s.progress})`;
         const centro = s.progress * corsa() + innerWidth / 2;
@@ -314,6 +327,9 @@
   entra('.controllo li');
   $$('.mirino-bici').length && gsap.from('.mirino-bici', { scale: 0, duration: .5, stagger: .1, ease: 'back.out(3)', scrollTrigger: { trigger: '.cavalletto-foto', start: 'top 70%' } });
   $$('.ruota').forEach((r, i) => gsap.fromTo(r, { rotation: 0 }, { rotation: i % 2 ? 300 : 360, ease: 'none', scrollTrigger: { trigger: '.valori', start: 'top bottom', end: 'bottom top', scrub: .5 } }));
+
+  /* la mezzeria tra le sezioni scorre insieme alla pagina */
+  $$('.stacco i').forEach(i => gsap.fromTo(i, { x: 0 }, { x: -210, ease: 'none', scrollTrigger: { trigger: i.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }));
 
   /* testo che si accende parola per parola */
   $$('.rivela').forEach(p => {

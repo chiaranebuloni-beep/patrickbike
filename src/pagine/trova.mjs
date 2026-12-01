@@ -1,5 +1,5 @@
-// "Trova la tua bici": terreno, altezza, nuova o usata -> le bici del negozio che fanno al caso.
-import { esc, freccia, etichetta, card } from '../layout.mjs';
+// "Trova la tua bici": si risponde a tre domande e compaiono poche idee, in piccolo.
+import { esc, freccia, etichetta, urlBici, imgBici } from '../layout.mjs';
 
 const ICONE = {
   corsa: '<path d="M4 34C14 34 18 14 32 14s18 20 28 20"/><path d="M4 42h56" stroke-dasharray="6 5"/>',
@@ -9,13 +9,17 @@ const ICONE = {
 };
 const TERRENI = { corsa: 'Su asfalto', gravel: 'Sterrato e strade bianche', mtb: 'Sentieri e bosco', ebike: 'Con il motore' };
 
-const gruppo = (base, dati, stato, titolo, lista) => `
-    <section class="trova-gruppo" data-gruppo="${stato}" aria-labelledby="t-${stato}">
-      <h3 id="t-${stato}"><b>${lista.length}</b> <span>${titolo}</span></h3>
-      <div class="trova-lista">
-        ${lista.map(b => `<div class="trovata" data-cat="${b.cat}" data-stato="${stato}" data-taglia="${esc(b.taglia || '')}">${card(base, b, dati)}<p class="misura"></p></div>`).join('')}
-      </div>
-      <p class="trova-vuoto" hidden>Nessuna bici ${stato === 'nuova' ? 'nuova' : 'usata'} in elenco con queste scelte. In negozio c’è altro: chiamaci.</p>
+const idea = (base, b) => `
+<a class="idea" href="${urlBici(base, b)}" data-cat="${b.cat}" data-taglia="${esc(b.taglia || '')}">
+  <span class="idea-foto"><img src="${imgBici(base, b)}" alt="" loading="lazy"></span>
+  <span class="idea-testo"><small>${esc(b.marca)}</small><strong>${esc(b.modello)}</strong><em></em></span>
+</a>`;
+
+const gruppo = (base, stato, titolo, pagina, lista) => `
+    <section class="idee-gruppo" data-gruppo="${stato}" data-pagina="${base}${pagina}" aria-labelledby="t-${stato}">
+      <header><h3 id="t-${stato}">${titolo}</h3><a class="idee-tutte" href="${base}${pagina}">Vedi tutte</a></header>
+      <div class="idee">${lista.map(b => idea(base, b)).join('')}</div>
+      <p class="idee-vuoto" hidden></p>
     </section>`;
 
 export function trovaBici(base, dati, numero) {
@@ -46,14 +50,21 @@ export function trovaBici(base, dati, numero) {
         <button type="button" data-stato="usata" aria-pressed="false">Usata</button>
       </div>
     </fieldset>
+    <button type="button" class="btn pieno largo trova-vai" aria-controls="idee"><span>Dammi le idee</span><i>${freccia}</i></button>
     <p class="nota">La taglia è un’indicazione di massima: ogni marca misura a modo suo. Quella giusta si sceglie in negozio.</p>
   </div>
-  <div class="trova-risultati">
+  <div class="trova-risultati" id="idee">
     <p class="solo-lettori" aria-live="polite" id="trova-esito"></p>
-    ${gruppo(base, dati, 'nuova', 'Nuove', dati.nuove)}
-    ${gruppo(base, dati, 'usata', 'Usate', dati.usate)}
-    <div class="trova-piede">
-      <a class="btn scuro" href="tel:${dati.negozio.telLink}"><span>Chiedi in negozio</span><i>${freccia}</i></a>
+    <div class="trova-attesa" hidden>
+      <span class="orbita" aria-hidden="true"></span>
+      <p>Le tue idee<br>compaiono qui</p>
+      <small>Rispondi alle tre domande e premi «Dammi le idee».</small>
+    </div>
+    <div class="trova-idee">
+      <p class="et">[ Le nostre idee per te ]</p>
+      ${gruppo(base, 'nuova', 'Nuove', 'bici.html', dati.nuove)}
+      ${gruppo(base, 'usata', 'Usate', 'usato.html', dati.usate)}
+      <p class="idee-aiuto">Non ti convince? <a href="tel:${dati.negozio.telLink}">Chiamaci: ${dati.negozio.tel}</a></p>
     </div>
   </div>
 </section>`;

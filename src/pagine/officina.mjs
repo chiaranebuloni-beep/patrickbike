@@ -1,4 +1,4 @@
-import { esc, freccia, bottone, etichetta } from '../layout.mjs';
+import { esc, freccia, bottone, etichetta, stacco } from '../layout.mjs';
 import { sezioneVisita } from './home.mjs';
 
 // Punti sulla bici (percentuali sull'immagine della Cannondale Moterra).
@@ -34,6 +34,8 @@ export function officina(base, dati) {
   <div class="azioni">${bottone(`tel:${n.telLink}`, 'Chiama l’officina', 'pieno')}${bottone('#richiesta', 'Descrivi il problema')}</div>
 </section>
 
+${stacco}
+
 <section class="cavalletto" aria-labelledby="t-cavalletto">
   <header>
     ${etichetta('La bici sul cavalletto')}
@@ -60,6 +62,8 @@ export function officina(base, dati) {
   </div>
 </section>
 
+${stacco}
+
 <section class="controllo" aria-labelledby="t-controllo">
   <header>
     ${etichetta('Fai da te')}
@@ -76,6 +80,8 @@ export function officina(base, dati) {
   </ol>
 </section>
 
+${stacco}
+
 <section class="banco">
   <div class="banco-foto"><img src="${base}assets/img/foto/trasmissione.webp" alt="Primo piano di pignoni, catena e cambio di una bici da corsa" loading="lazy"><div class="griglia-linee" aria-hidden="true"></div></div>
   <div class="banco-testo">
@@ -90,9 +96,13 @@ export function officina(base, dati) {
   </div>
 </section>
 
+${stacco}
+
 <section class="valori" aria-label="Come lavoriamo">
   ${['Passione', 'Competenza', 'Pazienza', 'Cortesia'].map(v => `<div>${ruota()}<h2>${v}</h2></div>`).join('')}
 </section>
+
+${stacco}
 
 <section class="richiesta" id="richiesta" aria-labelledby="t-richiesta">
   <div>
@@ -115,6 +125,8 @@ export function officina(base, dati) {
     <p class="nota">Il sito non salva i tuoi dati. <a href="${base}privacy.html">Privacy</a></p>
   </form>
 </section>
+${stacco}
+
 ${sezioneVisita(base, dati)}`;
   return { titolo: 'Officina e assistenza bici a Lavis · Patrick Bike', descrizione: 'Assistenza biciclette a Lavis, Trento: freni, trasmissione, ruote, e-bike. In officina ci sono Patrick e Ugo.', corpo };
 }

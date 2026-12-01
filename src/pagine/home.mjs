@@ -1,6 +1,5 @@
-import { esc, freccia, bottone, etichetta, card, urlBici, imgBici } from '../layout.mjs';
+import { esc, freccia, bottone, etichetta, stacco, card, urlBici, imgBici } from '../layout.mjs';
 import { trovaBici } from './trova.mjs';
-import { PARTI } from './officina.mjs';
 
 export function sezioneVisita(base, dati) {
   const n = dati.negozio;
@@ -46,6 +45,8 @@ export default function home(base, dati) {
 
 <div class="nastro" aria-label="Marchi: ${esc(marchiBici.join(', '))}"><div class="nastro-corsa" aria-hidden="true">${nastro}${nastro}</div></div>
 
+${stacco}
+
 <section class="vetrina" aria-labelledby="t-vetrina">
   <div class="vetrina-pista">
     <div class="vetrina-intro">
@@ -70,6 +71,8 @@ export default function home(base, dati) {
   <div class="vetrina-barra" aria-hidden="true"><b class="conta">01</b><div><i></i></div><b>${String(nuove.length).padStart(2, '0')}</b></div>
 </section>
 
+${stacco}
+
 <section class="terreni" aria-labelledby="t-terreni">
   <div class="t-intro">
     ${etichetta('02 · Categorie')}
@@ -87,7 +90,11 @@ export default function home(base, dati) {
   </a>`).join('\n  ')}
 </section>
 
+${stacco}
+
 ${trovaBici(base, dati, '03')}
+
+${stacco}
 
 <section class="storia" aria-labelledby="t-storia">
   ${etichetta('04 · Chi siamo')}
@@ -100,6 +107,8 @@ ${trovaBici(base, dati, '03')}
   </div>
 </section>
 
+${stacco}
+
 <section class="occasioni" aria-labelledby="t-usato">
   <div class="occasioni-testa">
     <div>${etichetta('05 · Seconda corsa')}<h2 id="t-usato" class="titolo">Usato in negozio</h2></div>
@@ -110,22 +119,15 @@ ${trovaBici(base, dati, '03')}
   </div>
 </section>
 
-<section class="banco">
-  <div class="banco-foto"><img src="${img('attrezzi')}" alt="Attrezzi per la manutenzione della bici appesi a parete" loading="lazy"><div class="griglia-linee" aria-hidden="true"></div></div>
-  <div class="banco-testo">
-    ${etichetta('06 · Officina')}
-    <h2 class="titolo">Mani sulla<br>tua bici</h2>
-    <p>Patrick e Ugo mettono a disposizione passione, competenza, pazienza e cortesia, perché la tua bici sia sempre sicura e pronta a partire.</p>
-    <ul class="parti" aria-label="Cosa controllare">${PARTI.map(p => `<li><a href="${base}officina.html?parte=${p.id}">${p.nome}</a></li>`).join('')}</ul>
-    <div class="azioni">${bottone(`tel:${negozio.telLink}`, 'Chiama l’officina', 'pieno')}${bottone(base + 'officina.html', 'Entra in officina')}</div>
-  </div>
-</section>
+${stacco}
 
 <section class="promo">
   <p class="promo-numero" aria-hidden="true">−28%</p>
   <img src="${img('casco')}" alt="Casco da bici Kask Vertigo bianco" loading="lazy">
   <div>${etichetta('Offerta')}<h2 class="titolo">Kask Vertigo<br><span class="rosso">sconto 28%</span></h2>${bottone(base + 'offerte.html', 'Vai all’offerta', 'scuro')}</div>
 </section>
+
+${stacco}
 
 ${sezioneVisita(base, dati)}
 `;

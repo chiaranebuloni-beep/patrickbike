@@ -182,23 +182,33 @@ h1,h2,h3,.titolo,.gigante,.eroe-titolo,.piede-nome,.menu>a,.btn,.chiama b,.lk,.p
 .altezza input::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--nero);border:7px solid var(--rosso-acceso)}
 .trova .pillole button{border-color:var(--linea)}
 .trova .pillole button[aria-pressed=true]{background:#fff;border-color:#fff;color:var(--nero)}
-.trova-risultati{display:flex;flex-direction:column;justify-content:center;min-width:0;background:var(--chiaro);color:var(--nero);padding:clamp(32px,3vw,48px) 0}
-.trova-gruppo{min-width:0;padding-bottom:26px;margin-bottom:26px;border-bottom:2px solid var(--nero)}
-.trova-gruppo>h3{display:flex;align-items:baseline;gap:12px;padding:0 var(--lato);margin-bottom:14px;font-weight:850;font-size:clamp(30px,3vw,46px);line-height:1;text-transform:uppercase}
-.trova-gruppo>h3 b{font-size:1.7em;color:var(--rosso);font-variant-numeric:tabular-nums}
-.trova-lista{display:flex;gap:14px;overflow-x:auto;padding:0 var(--lato) 10px;scroll-snap-type:x mandatory;scroll-padding-inline:var(--lato);scrollbar-width:thin}
-.trova-gruppo[hidden],.trova-lista[hidden],.trovata[hidden],.trova-vuoto[hidden],.scheda-parte[hidden]{display:none}
-.trovata{display:flex;flex-direction:column;flex:0 0 min(70vw,290px);scroll-snap-align:start}
-.trovata .card{flex:1;border-radius:4px 4px 0 0}
-.trovata .card-foto{aspect-ratio:3/2}
-.trovata .card-testo{padding:14px 62px 14px 16px}
-.trovata .card-testo h3{font-size:23px}
-.trovata .card-testo .card-meta{font-size:12.5px}
-.trovata .tondo{width:38px;height:38px;right:12px;bottom:12px}
-.misura{padding:9px 16px;border-radius:0 0 4px 4px;background:var(--nero);color:#fff;font-size:12.5px;font-weight:600}
-.misura[data-esito=giusta]{background:var(--rosso)}
-.trova-vuoto{padding:8px var(--lato);font-size:15px;max-width:46ch}
-.trova-piede{padding:0 var(--lato)}
+.trova-risultati{display:flex;flex-direction:column;justify-content:center;min-width:0;background:var(--chiaro);color:var(--nero);padding:clamp(28px,3vw,48px) var(--lato);scroll-margin-top:var(--testata)}
+.trova-attesa{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:380px;text-align:center;isolation:isolate}
+.trova-attesa .orbita{width:min(360px,80%);left:50%;top:50%;translate:-50% -50%;z-index:-1}
+.trova-attesa p{font:italic 800 clamp(30px,3vw,46px)/1 var(--titoli);text-transform:uppercase}
+.trova-attesa small{font-size:14px;color:#5d5d61;max-width:30ch}
+.trova-idee{display:flex;flex-direction:column;gap:18px;min-width:0}
+.trova-idee>.et{color:#5d5d61}
+.idee-gruppo{padding-top:14px;border-top:2px solid var(--nero)}
+.idee-gruppo header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:10px}
+.idee-gruppo h3{font-weight:850;font-size:30px;line-height:1;text-transform:uppercase}
+.idee-tutte{font-size:13px;font-weight:600;border-bottom:1px solid currentColor}
+.idee-tutte:hover{color:var(--rosso)}
+.idee{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.idea{display:flex;flex-direction:column;background:var(--bianco);border-radius:6px;overflow:hidden;transition:box-shadow .25s}
+.idea:hover{box-shadow:0 0 0 2px var(--rosso)}
+.idea-foto{display:block;aspect-ratio:16/10;background:radial-gradient(80% 70% at 50% 55%,#fff,#dedcd6)}
+.idea-foto img{width:100%;height:100%;object-fit:contain;padding:7% 5%;filter:drop-shadow(0 8px 7px rgba(0,0,0,.16))}
+.idea-testo{display:flex;flex-direction:column;flex:1;align-items:flex-start;gap:3px;padding:9px 11px 11px;min-width:0}
+.idea-testo small{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#6a6a6e}
+.idea-testo strong{font:italic 800 18px/1.05 var(--titoli);text-transform:uppercase}
+.idea-testo em{margin-top:auto;font-size:11px;font-weight:600;background:rgba(13,13,14,.08);border-radius:99px;padding:3px 9px}
+.idea-testo em[data-esito=giusta]{background:var(--rosso);color:#fff}
+.idee-vuoto{font-size:14px;color:#47474b}
+.idee-aiuto{font-size:14px;color:#47474b}
+.idee-aiuto a{font-weight:600;border-bottom:1px solid currentColor;color:var(--nero)}
+.trova-attesa[hidden],.trova-idee[hidden],.idee-gruppo[hidden],.idea[hidden],.idee-tutte[hidden],.idee-vuoto[hidden],.scheda-parte[hidden]{display:none}
+.trova-vai{margin:0}
 
 /* ---------- storia ---------- */
 .storia,.promessa{padding:clamp(80px,11vw,180px) var(--lato)}
@@ -564,3 +574,61 @@ form .btn{margin:10px 0 14px}
 }
 .t-cella .chip{background:rgba(13,13,14,.72);border-color:transparent;color:#fff}
 @media (max-width:700px){.apertura>img[src$="trasmissione-corsa.webp"]{object-position:68% 50%}}
+@media (max-width:700px){
+  .idee{grid-template-columns:minmax(0,1fr);gap:8px}
+  .idea{flex-direction:row}
+  .idea-foto{flex:none;width:118px;aspect-ratio:auto;min-height:88px}
+  .trova-attesa{min-height:260px}
+}
+
+/* ricerca bici: tutto in una schermata sul computer */
+@media (min-width:901px){
+  .trova-risultati{padding-block:clamp(14px,2.4vh,44px)}
+  .trova-idee{gap:clamp(8px,1.6vh,18px)}
+  .idee-gruppo{padding-top:clamp(8px,1.4vh,14px)}
+  .idee-gruppo header{margin-bottom:clamp(6px,1vh,10px)}
+  .idee-gruppo h3{font-size:clamp(22px,3.4vh,30px)}
+  .idea-foto{aspect-ratio:auto;height:clamp(84px,15vh,168px)}
+  .idea-testo{padding:clamp(5px,.9vh,9px) 11px clamp(6px,1.1vh,11px)}
+  .idea-testo strong{font-size:clamp(15px,2.1vh,18px)}
+}
+
+/* domande piccole (richiesta del 01/12/2026) */
+.trova{grid-template-columns:minmax(0,360px) minmax(0,1fr)}
+.trova-domande{gap:14px;padding:28px clamp(16px,2.2vw,32px);justify-content:center}
+.trova-domande>*{width:100%;max-width:320px}
+.trova-domande .et{font-size:10.5px}
+.trova-domande .titolo{font-size:38px;line-height:.95}
+.trova legend{gap:8px;margin-bottom:7px;font-size:13px}
+.trova legend b{width:20px;height:20px;font-size:10.5px}
+.terreno{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.terreno button{display:flex;gap:8px;padding:7px 9px;border-radius:5px}
+.terreno svg{flex:none;width:20px;height:20px}
+.terreno strong{font-size:17px}
+.terreno span{display:none}
+.altezza{column-gap:12px;align-items:center}
+.altezza-numero{font-size:32px}
+.altezza-taglia{font-size:11px;line-height:1.35}
+.altezza-taglia strong{font-size:13px}
+.altezza input{height:22px;margin-top:4px}
+.altezza input::-webkit-slider-runnable-track{height:4px}
+.altezza input::-webkit-slider-thumb{width:18px;height:18px;margin-top:-7px;border-width:5px}
+.altezza input::-moz-range-track{height:4px}
+.altezza input::-moz-range-thumb{width:10px;height:10px;border-width:4px}
+.trova .pillole{gap:6px}
+.trova .pillole button{padding:4px 12px;font-size:13.5px}
+.trova-vai{font-size:15px}
+.trova-vai span{padding:9px 16px}
+.trova-vai i{width:37px;height:37px}
+.trova-domande .nota{font-size:10.5px;line-height:1.4}
+@media (max-width:900px){
+  .trova{grid-template-columns:minmax(0,1fr)}
+  .trova-domande{align-items:center}
+  .trova-domande>*{max-width:420px}
+  .altezza input{height:30px}
+}
+
+/* ---------- stacco tra le sezioni ---------- */
+.stacco{position:relative;z-index:1;display:flex;align-items:center;height:clamp(72px,9vw,144px);overflow:hidden;background:var(--nero);border-block:1px solid var(--linea)}
+.stacco i{display:block;flex:none;width:calc(100% + 420px);height:5px;background:repeating-linear-gradient(90deg,var(--rosso) 0 42px,transparent 42px 70px)}
+@media (max-width:700px){.stacco{height:56px}.stacco i{height:4px}}

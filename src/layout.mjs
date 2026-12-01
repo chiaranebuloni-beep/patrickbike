@@ -5,6 +5,8 @@ export const freccia = '<svg class="fr" viewBox="0 0 16 16" aria-hidden="true"><
 export const bottone = (href, testo, tipo = '', extra = '') =>
   `<a class="btn ${tipo}" href="${href}" ${extra}><span>${testo}</span><i>${freccia}</i></a>`;
 
+export const stacco = '<div class="stacco" aria-hidden="true"><i></i></div>';
+
 export const etichetta = t => `<p class="et">[ ${t} ]</p>`;
 
 export const urlBici = (base, b) => `${base}${b.usata ? 'usato' : 'bici'}/${b.slug}.html`;
