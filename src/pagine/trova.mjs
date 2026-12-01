@@ -9,8 +9,16 @@ const ICONE = {
 };
 const TERRENI = { corsa: 'Su asfalto', gravel: 'Sterrato e strade bianche', mtb: 'Sentieri e bosco', ebike: 'Con il motore' };
 
+const gruppo = (base, dati, stato, titolo, lista) => `
+    <section class="trova-gruppo" data-gruppo="${stato}" aria-labelledby="t-${stato}">
+      <h3 id="t-${stato}"><b>${lista.length}</b> <span>${titolo}</span></h3>
+      <div class="trova-lista">
+        ${lista.map(b => `<div class="trovata" data-cat="${b.cat}" data-stato="${stato}" data-taglia="${esc(b.taglia || '')}">${card(base, b, dati)}<p class="misura"></p></div>`).join('')}
+      </div>
+      <p class="trova-vuoto" hidden>Nessuna bici ${stato === 'nuova' ? 'nuova' : 'usata'} in elenco con queste scelte. In negozio c’è altro: chiamaci.</p>
+    </section>`;
+
 export function trovaBici(base, dati, numero) {
-  const tutte = [...dati.nuove, ...dati.usate];
   return `
 <section class="trova" id="trova" aria-labelledby="t-trova">
   <div class="trova-domande">
@@ -41,11 +49,9 @@ export function trovaBici(base, dati, numero) {
     <p class="nota">La taglia è un’indicazione di massima: ogni marca misura a modo suo. Quella giusta si sceglie in negozio.</p>
   </div>
   <div class="trova-risultati">
-    <p class="trova-conto" aria-live="polite"><b>${tutte.length}</b> <span>bici</span></p>
-    <div class="trova-lista">
-      ${tutte.map(b => `<div class="trovata" data-cat="${b.cat}" data-stato="${b.usata ? 'usata' : 'nuova'}" data-taglia="${esc(b.taglia || '')}">${card(base, b, dati)}<p class="misura"></p></div>`).join('')}
-    </div>
-    <div class="trova-vuoto" hidden><h3>Nessuna in elenco</h3><p>Con queste scelte non c’è una bici sul sito. In negozio c’è altro: chiamaci.</p></div>
+    <p class="solo-lettori" aria-live="polite" id="trova-esito"></p>
+    ${gruppo(base, dati, 'nuova', 'Nuove', dati.nuove)}
+    ${gruppo(base, dati, 'usata', 'Usate', dati.usate)}
     <div class="trova-piede">
       <a class="btn scuro" href="tel:${dati.negozio.telLink}"><span>Chiedi in negozio</span><i>${freccia}</i></a>
     </div>

@@ -58,7 +58,7 @@ export function scheda(base, dati, b) {
     <button type="button" class="galleria-grande" data-ingrandisci data-cursore="Ingrandisci" aria-label="Ingrandisci la foto">
       <img src="${imgBici(base, b, false)}" alt="${esc(nome)}, foto 1" width="1280" height="960">
     </button>
-    <div class="miniature">${b.foto.map((_, i) => `<button type="button" aria-pressed="${!i}" data-foto="${base}assets/img/usato/${b.slug}-${i + 1}.webp" aria-label="Foto ${i + 1}"><img src="${base}assets/img/usato/${b.slug}-${i + 1}-s.webp" alt="" loading="lazy"></button>`).join('')}</div>
+    <div class="miniature">${b.foto.map((f, i) => `<button type="button" aria-pressed="${!i}"${/8612|8627|9800/.test(f) ? ' data-dettaglio' : ''} data-foto="${base}assets/img/usato/${b.slug}-${i + 1}.webp" aria-label="Foto ${i + 1}"><img src="${base}assets/img/usato/${b.slug}-${i + 1}-s.webp" alt="" loading="lazy"></button>`).join('')}</div>
   </div>` : `
   <div class="palco">
     <img class="sfondo-curve" src="${base}assets/img/curve.svg" alt="">

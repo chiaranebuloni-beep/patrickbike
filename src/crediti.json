@@ -14,13 +14,6 @@
   "pagina": "https://commons.wikimedia.org/wiki/File:Mardis_cyclistes_de_Lachine_2016_IMG_8601_(27005172533).jpg"
  },
  {
-  "nome": "cresta",
-  "titolo": "Red Bull Hardline 2016 - Jump",
-  "autore": "Jessica Melling",
-  "licenza": "CC BY 2.0",
-  "pagina": "https://commons.wikimedia.org/wiki/File:Red_Bull_Hardline_2016_-_Jump.jpg"
- },
- {
   "nome": "salto",
   "titolo": "Free-ride",
   "autore": "Pdemille",
@@ -47,5 +40,26 @@
   "autore": "Wayne Bishop wayneb250",
   "licenza": "CC0",
   "pagina": "https://commons.wikimedia.org/wiki/File:Wheel_and_gears_of_bicycle_(Unsplash).jpg"
+ },
+ {
+  "nome": "gravel",
+  "titolo": "Wheels (37379462775)",
+  "autore": "Phil Roeder from Des Moines, IA, USA",
+  "licenza": "CC BY 2.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Wheels_(37379462775).jpg"
+ },
+ {
+  "nome": "discesa-bosco",
+  "titolo": "Cooper Northey during UCI MTB world cup in Loudenvielle 2024",
+  "autore": "Hugo LUC",
+  "licenza": "CC BY-SA 4.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Cooper_Northey_during_UCI_MTB_world_cup_in_Loudenvielle_2024.jpg"
+ },
+ {
+  "nome": "salita",
+  "titolo": "Mountain Biking In Lenzerheide, Switzerland - 29591826245",
+  "autore": "TRAILSOURCE.COM",
+  "licenza": "CC BY 2.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Mountain_Biking_In_Lenzerheide,_Switzerland_-_29591826245.jpg"
  }
 ]

@@ -36,34 +36,70 @@ for(const b of nuove){
 }
 
 const mediana=a=>{a.sort((x,y)=>x-y);return a[a.length>>1]};
+const dettaglio=n=>/8612|8627|9800/.test(n); // primi piani: restano foto, senza scontorno
+// bilanciamento del bianco misurato sul muro (angoli in alto)
+async function correggi(f, primo){
+  const base=await sharp(f).rotate().toColourspace('srgb').removeAlpha().toBuffer();
+  let img=sharp(base);
+  if(!primo){
+    const {data,info}=await sharp(base).resize(200,200,{fit:'fill'}).raw().toBuffer({resolveWithObject:true});
+    const ch=[[],[],[]];
+    for(let y=4;y<40;y++)for(let x=4;x<196;x++){const p=(y*200+x)*info.channels; if(x>50&&x<150)continue; if(data[p]+data[p+1]+data[p+2]>330) for(let c=0;c<3;c++)ch[c].push(data[p+c]);}
+    if(ch[0].length>200){ const [r,g,bl]=ch.map(mediana); const t=[213,212,209];
+      img=img.linear([t[0]/r,t[1]/g,t[2]/bl].map(v=>Math.max(.8,Math.min(1.32,v))),[0,0,0]); }
+  }
+  return img.modulate({saturation:1.06}).png().toBuffer();
+}
+
+// 1) prepara le foto e fa calcolare al modello le maschere che mancano
+const cartella='originali-hd/scontorni'; fs.mkdirSync(cartella,{recursive:true});
+const daFare=[];
+for(const b of usate) for(let i=0;i<b.foto.length;i++){
+  if(dettaglio(b.foto[i])) continue;
+  const dentro=`${cartella}/${b.foto[i]}.png`, alfa=`${cartella}/${b.foto[i]}-alfa.png`;
+  if(!fs.existsSync(dentro)) await sharp(await correggi(await hd(trova(b.foto[i])),false)).resize({width:2048,height:2048,fit:'inside',withoutEnlargement:true}).png().toFile(dentro);
+  if(!fs.existsSync(alfa)) daFare.push([dentro,alfa]);
+}
+if(daFare.length){
+  console.log(`scontorno di ${daFare.length} foto (servono alcuni minuti)…`);
+  fs.writeFileSync(`${cartella}/lista.json`,JSON.stringify(daFare));
+  execFileSync('node',['tools/scontorno/scontorna.mjs',`${cartella}/lista.json`],{stdio:'inherit'});
+}
+
+// toglie i frammenti staccati dalla bici (foglie, sassi)
+function soloBici(a,W,H){
+  const visto=new Uint8Array(W*H), pezzi=[];
+  for(let s=0;s<W*H;s++){ if(visto[s]||a[s]<40)continue; const comp=[s]; visto[s]=1;
+    for(let k=0;k<comp.length;k++){const p=comp[k],x=p%W; for(const q of [x>0?p-1:-1,x<W-1?p+1:-1,p-W,p+W]) if(q>=0&&q<W*H&&!visto[q]&&a[q]>=40){visto[q]=1;comp.push(q);}}
+    pezzi.push(comp); }
+  const max=Math.max(...pezzi.map(c=>c.length)), tieni=new Uint8Array(W*H);
+  for(const c of pezzi) if(c.length>max*.01) for(const p of c) tieni[p]=1;
+  // un filo di margine attorno ai pezzi tenuti, per non perdere i bordi morbidi
+  for(let k=0;k<2;k++){const t=tieni.slice(); for(let p=0;p<W*H;p++) if(!t[p]&&(t[p-1]||t[p+1]||t[p-W]||t[p+W])) tieni[p]=1;}
+  for(let p=0;p<W*H;p++) if(!tieni[p]) a[p]=0;
+  return a;
+}
+
+// 2) compone le immagini del sito
 for(const b of usate){
   for(let i=0;i<b.foto.length;i++){
-    const f=await hd(trova(b.foto[i]));
-    const base=await sharp(f).rotate().toColourspace('srgb').removeAlpha().toBuffer();
-    const m=await sharp(base).metadata();
-    const primo=/8612|8627|9800/.test(b.foto[i]); // dettagli: niente correzione sul muro
-    let img=sharp(base);
-    if(!primo){ // bilanciamento del bianco misurato sul muro (angoli in alto)
-      const {data,info}=await sharp(base).resize(200,200,{fit:'fill'}).raw().toBuffer({resolveWithObject:true});
-      const ch=[[],[],[]];
-      for(let y=4;y<40;y++)for(let x=4;x<196;x++){const p=(y*200+x)*info.channels; if(x>50&&x<150)continue; if(data[p]+data[p+1]+data[p+2]>330) for(let c=0;c<3;c++)ch[c].push(data[p+c]);}
-      if(ch[0].length>200){ const [r,g,bl]=ch.map(mediana); const t=[213,212,209];
-        const k=[t[0]/r,t[1]/g,t[2]/bl].map(v=>Math.max(.8,Math.min(1.32,v)));
-        img=img.linear(k,[0,0,0]); }
+    const nome=`${out}/usato/${b.slug}-${i+1}`;
+    let png, w=1920, ws=1100;
+    if(dettaglio(b.foto[i])){
+      const buf=await correggi(await hd(trova(b.foto[i])),true); const m=await sharp(buf).metadata();
+      png=await sharp(buf).resize(1920,m.height>=m.width?1920:1440,{fit:'cover'}).png().toBuffer();
+    } else {
+      const dentro=`${cartella}/${b.foto[i]}.png`;
+      const {data,info}=await sharp(dentro).removeAlpha().raw().toBuffer({resolveWithObject:true});
+      const W=info.width,H=info.height;
+      const a=soloBici(await sharp(`${cartella}/${b.foto[i]}-alfa.png`).extractChannel(0).raw().toBuffer(),W,H);
+      const rgba=Buffer.alloc(W*H*4);
+      for(let p=0;p<W*H;p++){rgba[p*4]=data[p*3];rgba[p*4+1]=data[p*3+1];rgba[p*4+2]=data[p*3+2];rgba[p*4+3]=a[p]<10?0:a[p];}
+      png=await sharp(await sharp(rgba,{raw:{width:W,height:H,channels:4}}).png().toBuffer()).trim({threshold:8}).png().toBuffer();
+      misure[`${b.slug}-${i+1}`]=await sharp(png).metadata().then(m=>[m.width,m.height]);
     }
-    let buf=await img.png().toBuffer();
-    // quadrate -> 4:3, centrate sulla bici
-    if(!primo && m.width/m.height<1.25){
-      const {data}=await sharp(buf).resize(300,300,{fit:'fill'}).greyscale().raw().toBuffer({resolveWithObject:true});
-      let somma=0,peso=0; for(let y=45;y<270;y++){let n=0;for(let x=30;x<270;x++)if(data[y*300+x]<85)n++; somma+=n*y;peso+=n;}
-      const h=Math.round(m.width*3/4), cy=(somma/peso)/300*m.height;
-      const top=Math.max(0,Math.min(m.height-h,Math.round(cy-h*.5)));
-      buf=await sharp(buf).extract({left:0,top,width:m.width,height:h}).png().toBuffer();
-    }
-    const W=1920,H=primo&&m.height>=m.width?1920:1440;
-    const grande=await sharp(buf).resize(W,H,{fit:'cover',kernel:'lanczos3'}).modulate({saturation:1.06}).sharpen({sigma:.5}).png().toBuffer();
-    await sharp(grande).webp({quality:86}).toFile(`${out}/usato/${b.slug}-${i+1}.webp`);
-    await sharp(grande).resize(1100).webp({quality:84}).toFile(`${out}/usato/${b.slug}-${i+1}-s.webp`);
+    await sharp(png).resize({width:w,withoutEnlargement:true}).webp({quality:88,alphaQuality:100}).toFile(`${nome}.webp`);
+    await sharp(png).resize({width:ws,withoutEnlargement:true}).webp({quality:86,alphaQuality:100}).toFile(`${nome}-s.webp`);
   }
 }
 

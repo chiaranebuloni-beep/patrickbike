@@ -80,6 +80,7 @@
   /* scheda: galleria, lente, prenotazione */
   const grande = $('.galleria-grande img');
   $$('[data-foto]').forEach((b, i) => b.addEventListener('click', () => {
+    grande.classList.toggle('dettaglio', 'dettaglio' in b.dataset);
     grande.src = b.dataset.foto; grande.alt = grande.alt.replace(/foto \d+/, 'foto ' + (i + 1));
     $$('[data-foto]').forEach(x => x.setAttribute('aria-pressed', x === b));
     animato && gsap.fromTo(grande, { opacity: .2, scale: 1.04 }, { opacity: 1, scale: 1, duration: .5 });
@@ -124,34 +125,39 @@
       }
       return Math.min(...taglia.split('/').map(t => Math.abs(TAGLIE.indexOf(t) - i)));
     };
-    const righe = $$('.trovata', trova), lista = $('.trova-lista', trova);
+    const gruppi = $$('.trova-gruppo', trova);
     const applica = muovi => {
       const i = indice(), telaio = telai[scelta.terreno]?.[i];
       $('.altezza-numero span', trova).textContent = scelta.altezza;
       $('.altezza-taglia strong', trova).textContent = TAGLIE[i] + (telaio ? ` · telaio ${telaio}` : '');
-      const viste = [];
-      righe.forEach(r => {
-        const ok = r.dataset.cat === scelta.terreno && (!scelta.stato || r.dataset.stato === scelta.stato);
-        r.hidden = !ok;
-        if (!ok) return;
-        const d = r.dataset.stato === 'usata' ? scarto(r.dataset.taglia, i) : null;
-        const nota = $('.misura', r);
-        nota.textContent = r.dataset.stato === 'nuova' ? 'Taglie in negozio' : d === 0 ? `La tua taglia: ${r.dataset.taglia}` : d === null ? 'Taglia da verificare' : `Taglia ${r.dataset.taglia}: ${d === 1 ? 'vicina alla tua' : 'diversa dalla tua'}`;
-        nota.dataset.esito = d === 0 ? 'giusta' : '';
-        // prima la taglia giusta, poi le nuove, poi le altre
-        r.style.order = d === 0 ? 0 : r.dataset.stato === 'nuova' ? 1 : d === null ? 3 : 1 + d;
-        viste.push(r);
+      const esito = [], mosse = [];
+      gruppi.forEach(g => {
+        const stato = g.dataset.gruppo, lista = $('.trova-lista', g);
+        g.hidden = !!scelta.stato && scelta.stato !== stato;
+        const viste = [];
+        $$('.trovata', g).forEach(r => {
+          const ok = r.dataset.cat === scelta.terreno;
+          r.hidden = !ok;
+          if (!ok) return;
+          const d = stato === 'usata' ? scarto(r.dataset.taglia, i) : null;
+          const nota = $('.misura', r);
+          nota.textContent = stato === 'nuova' ? 'Taglie in negozio' : d === 0 ? `La tua taglia: ${r.dataset.taglia}` : d === null ? 'Taglia da verificare' : `Taglia ${r.dataset.taglia}: ${d === 1 ? 'vicina alla tua' : 'diversa dalla tua'}`;
+          nota.dataset.esito = d === 0 ? 'giusta' : '';
+          r.style.order = d === null ? 9 : d; // prima la taglia giusta
+          viste.push(r);
+        });
+        $(':scope > h3 b', g).textContent = viste.length;
+        $(':scope > h3 span', g).textContent = stato === 'nuova' ? (viste.length === 1 ? 'Nuova' : 'Nuove') : (viste.length === 1 ? 'Usata' : 'Usate');
+        $('.trova-vuoto', g).hidden = viste.length > 0;
+        lista.hidden = !viste.length;
+        // l'elenco riparte sempre dalla prima (il browser altrimenti resta sulla bici di prima)
+        lista.scrollLeft = 0; requestAnimationFrame(() => lista.scrollLeft = 0);
+        if (!g.hidden) { esito.push($(':scope > h3', g).textContent.trim().toLowerCase()); mosse.push(...viste.sort((a, b) => a.style.order - b.style.order)); }
       });
-      $('.trova-conto b', trova).textContent = viste.length;
-            $('.trova-vuoto', trova).hidden = viste.length > 0;
-      lista.hidden = !viste.length;
+      $('#trova-esito').textContent = esito.join(', ');
       $$('[data-terreno]', trova).forEach(b => b.setAttribute('aria-pressed', b.dataset.terreno === scelta.terreno));
       $$('button[data-stato]', trova).forEach(b => b.setAttribute('aria-pressed', b.dataset.stato === scelta.stato));
-      // l'elenco riparte sempre dalla prima (il browser altrimenti resta sulla bici di prima)
-      lista.scrollLeft = 0; requestAnimationFrame(() => lista.scrollLeft = 0);
-      if (muovi) {
-        animato && gsap.fromTo(viste.sort((a, b) => a.style.order - b.style.order), { x: 60, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: .5, stagger: .06, ease: 'power3.out', overwrite: true });
-      }
+      if (muovi && animato) gsap.fromTo(mosse, { x: 60, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: .5, stagger: .05, ease: 'power3.out', overwrite: true });
     };
     $$('[data-terreno]', trova).forEach(b => b.addEventListener('click', () => { scelta.terreno = b.dataset.terreno; applica(true); }));
     $$('button[data-stato]', trova).forEach(b => b.addEventListener('click', () => { scelta.stato = b.dataset.stato; applica(true); }));

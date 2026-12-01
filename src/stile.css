@@ -151,15 +151,10 @@ h1,h2,h3,.titolo,.gigante,.eroe-titolo,.piede-nome,.menu>a,.btn,.chiama b,.lk,.p
 .t-cella h3{font-stretch:64%;font-weight:900;font-size:clamp(40px,5.2vw,92px);line-height:.9;text-transform:uppercase}
 .t-cella p{font-size:15px;min-height:4.8em}
 .t-cella .chip{position:absolute;top:22px;left:clamp(14px,1.8vw,28px);right:auto}
-.t-corsa>img,.t-mtb>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:grayscale(1) contrast(1.1);transition:filter .6s,transform .9s cubic-bezier(.2,.8,.2,1)}
-.t-corsa>img{object-position:56% 50%}.t-mtb>img{object-position:33% 50%}
-.t-corsa::after,.t-mtb::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(13,13,14,.94) 10%,transparent 62%)}
-.t-cella:hover>img{filter:none;transform:scale(1.05)}
-.t-gravel>img,.t-ebike>img{position:absolute;z-index:-1;left:3%;top:12%;width:94%;height:46%;object-fit:contain;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
-.t-gravel:hover>img,.t-ebike:hover>img{filter:none;transform:translateX(8px) scale(1.08)}
-.t-gravel .orbita{width:92%;left:4%;top:12%;z-index:-2}
-.t-ebike{background:var(--chiaro);color:var(--nero)}
-.t-ebike .chip{background:transparent}
+.t-cella>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:grayscale(1) contrast(1.1);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.t-corsa>img{object-position:56% 50%}.t-gravel>img{object-position:30% 50%}.t-mtb>img{object-position:50% 50%}.t-ebike>img{object-position:50% 50%}
+.t-cella::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(13,13,14,.94) 10%,rgba(13,13,14,.5) 30%,transparent 62%)}
+.t-cella:hover>img{transform:scale(1.05)}
 
 /* ---------- trova la tua bici ---------- */
 .trova{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border-bottom:1px solid var(--linea)}
@@ -187,17 +182,22 @@ h1,h2,h3,.titolo,.gigante,.eroe-titolo,.piede-nome,.menu>a,.btn,.chiama b,.lk,.p
 .altezza input::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--nero);border:7px solid var(--rosso-acceso)}
 .trova .pillole button{border-color:var(--linea)}
 .trova .pillole button[aria-pressed=true]{background:#fff;border-color:#fff;color:var(--nero)}
-.trova-risultati{display:flex;flex-direction:column;justify-content:center;gap:24px;min-width:0;background:var(--chiaro);color:var(--nero);padding:clamp(40px,5vw,80px) 0}
-.trova-conto{display:flex;align-items:baseline;gap:14px;padding:0 var(--lato);font:italic 800 clamp(30px,3vw,46px)/1 var(--titoli);text-transform:uppercase}
-.trova-conto b{font-size:2.6em;color:var(--rosso)}
-.trova-lista{display:flex;gap:16px;overflow-x:auto;padding:0 var(--lato) 10px;scroll-snap-type:x mandatory;scroll-padding-inline:var(--lato);scrollbar-width:thin}
-.trova-lista[hidden],.trovata[hidden],.trova-vuoto[hidden],.scheda-parte[hidden]{display:none}
-.trovata{display:flex;flex-direction:column;flex:0 0 min(78vw,380px);scroll-snap-align:start}
+.trova-risultati{display:flex;flex-direction:column;justify-content:center;min-width:0;background:var(--chiaro);color:var(--nero);padding:clamp(32px,3vw,48px) 0}
+.trova-gruppo{min-width:0;padding-bottom:26px;margin-bottom:26px;border-bottom:2px solid var(--nero)}
+.trova-gruppo>h3{display:flex;align-items:baseline;gap:12px;padding:0 var(--lato);margin-bottom:14px;font-weight:850;font-size:clamp(30px,3vw,46px);line-height:1;text-transform:uppercase}
+.trova-gruppo>h3 b{font-size:1.7em;color:var(--rosso);font-variant-numeric:tabular-nums}
+.trova-lista{display:flex;gap:14px;overflow-x:auto;padding:0 var(--lato) 10px;scroll-snap-type:x mandatory;scroll-padding-inline:var(--lato);scrollbar-width:thin}
+.trova-gruppo[hidden],.trova-lista[hidden],.trovata[hidden],.trova-vuoto[hidden],.scheda-parte[hidden]{display:none}
+.trovata{display:flex;flex-direction:column;flex:0 0 min(70vw,290px);scroll-snap-align:start}
 .trovata .card{flex:1;border-radius:4px 4px 0 0}
-.misura{padding:12px 20px;border-radius:0 0 4px 4px;background:var(--nero);color:#fff;font-size:13.5px;font-weight:600}
+.trovata .card-foto{aspect-ratio:3/2}
+.trovata .card-testo{padding:14px 62px 14px 16px}
+.trovata .card-testo h3{font-size:23px}
+.trovata .card-testo .card-meta{font-size:12.5px}
+.trovata .tondo{width:38px;height:38px;right:12px;bottom:12px}
+.misura{padding:9px 16px;border-radius:0 0 4px 4px;background:var(--nero);color:#fff;font-size:12.5px;font-weight:600}
 .misura[data-esito=giusta]{background:var(--rosso)}
-.trova-vuoto{padding:0 var(--lato)}
-.trova-vuoto h3{font-size:38px;text-transform:uppercase;margin-bottom:8px}
+.trova-vuoto{padding:8px var(--lato);font-size:15px;max-width:46ch}
 .trova-piede{padding:0 var(--lato)}
 
 /* ---------- storia ---------- */
@@ -225,8 +225,9 @@ h1,h2,h3,.titolo,.gigante,.eroe-titolo,.piede-nome,.menu>a,.btn,.chiama b,.lk,.p
 .card a{display:flex;flex-direction:column;height:100%}
 .card-foto{position:relative;aspect-ratio:4/3;overflow:hidden;background:#dddcd7}
 .card-foto img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
-.card-nuova .card-foto{background:radial-gradient(80% 70% at 50% 55%,#fff,#dedcd6)}
-.card-nuova .card-foto img{object-fit:contain;padding:9% 6% 6%}
+.card-foto{background:radial-gradient(80% 70% at 50% 55%,#fff,#dedcd6)}
+.card-foto img{object-fit:contain;padding:9% 5% 6%;filter:drop-shadow(0 12px 10px rgba(0,0,0,.18))}
+.card-usata .card-foto img{padding:16% 4% 5%}
 .card a:hover .card-foto img{transform:scale(1.06)}
 .card .chip{position:absolute;top:14px;left:14px;background:var(--nero);border-color:var(--nero);color:#fff}
 .card-testo{position:relative;flex:1;padding:20px 80px 22px 20px}
@@ -301,12 +302,13 @@ h1,h2,h3,.titolo,.gigante,.eroe-titolo,.piede-nome,.menu>a,.btn,.chiama b,.lk,.p
 .palco .orbita{height:86%;z-index:-1}
 .palco-bici{position:absolute;inset:8% 5%;width:90%;height:84%;object-fit:contain;filter:drop-shadow(0 36px 28px rgba(0,0,0,.28))}
 .galleria{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:1px;background:var(--linea);border-block:1px solid var(--linea)}
-.galleria-grande{display:block;background:var(--grafite);padding:0;overflow:hidden}
-.galleria-grande img{width:100%;height:auto;aspect-ratio:4/3;max-height:82vh;object-fit:contain}
+.galleria-grande{display:block;background:radial-gradient(75% 70% at 50% 55%,#fff,#dedcd6);padding:0;overflow:hidden}
+.galleria-grande img{width:100%;height:auto;aspect-ratio:4/3;max-height:82vh;object-fit:contain;padding:4%;filter:drop-shadow(0 22px 18px rgba(0,0,0,.2))}
+.galleria-grande img.dettaglio{padding:0;filter:none}
 .miniature{display:flex;flex-direction:column;gap:1px;background:var(--nero)}
 .miniature button{padding:10px;border-bottom:1px solid var(--linea);opacity:.5;transition:opacity .3s}
 .miniature button[aria-pressed=true]{opacity:1;background:var(--rosso)}
-.miniature img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.miniature img{width:100%;aspect-ratio:4/3;object-fit:contain;background:var(--chiaro)}
 .scheda-corpo{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);border-bottom:1px solid var(--linea)}
 .scheda-dettagli{padding:56px var(--lato) 72px;border-right:1px solid var(--linea)}
 .scheda-dettagli h2{font-stretch:70%;font-weight:800;font-size:36px;text-transform:uppercase;margin-bottom:20px}
@@ -333,7 +335,7 @@ form input,form textarea{display:block;width:100%;margin-top:4px;padding:10px 0;
 form input:focus,form textarea:focus{outline:0;border-color:var(--rosso-acceso);box-shadow:0 1px 0 var(--rosso-acceso)}
 form .btn{margin:10px 0 14px}
 .lente{width:96vw;max-width:1280px;background:transparent;overflow:visible}
-.lente img{width:100%;max-height:90dvh;object-fit:contain}
+.lente img{width:100%;max-height:90dvh;object-fit:contain;background:var(--chiaro);border-radius:6px}
 
 /* ---------- contatti ---------- */
 .contatto{display:grid;grid-template-columns:1fr 1fr}
@@ -554,11 +556,10 @@ form .btn{margin:10px 0 14px}
   .t-cella p{display:none}
   .t-cella h3{font-size:38px}
   .t-cella .chip{top:12px;font-size:10px;padding:4px 8px;letter-spacing:.06em;max-width:calc(100% - 24px)}
-  .t-gravel>img,.t-ebike>img{top:24%;height:42%}.t-gravel .orbita{top:20%}
   .terreno{grid-template-columns:minmax(0,1fr)}
   .controllo ol{grid-template-columns:minmax(0,1fr)}
   .controllo li{border-right:0}
   .mirino-bici{width:28px;height:28px;border-width:2px;font-size:14px}
   .due{grid-template-columns:minmax(0,1fr)}
 }
-.t-corsa .chip,.t-mtb .chip{background:rgba(13,13,14,.72);border-color:transparent;color:#fff}
+.t-cella .chip{background:rgba(13,13,14,.72);border-color:transparent;color:#fff}

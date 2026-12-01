@@ -1,0 +1,1 @@
+{"name":"scontorno-bici","private":true,"type":"module","description":"Strumento locale: non serve alla pubblicazione del sito","dependencies":{"@huggingface/transformers":"^4.3.2"}}

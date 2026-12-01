@@ -76,23 +76,15 @@ export default function home(base, dati) {
     <h2 id="t-terreni" class="titolo">Scegli il<br>tuo terreno</h2>
     <a class="lk" href="${base}bici.html">Esplora ${freccia}</a>
   </div>
-  <a class="t-cella t-corsa" href="${vai('corsa')}" data-cursore="Corsa">
-    <img src="${img('strada-curva')}" alt="Gruppo di ciclisti su strada in curva" loading="lazy">
-    <span class="chip">${conta('corsa')}</span><h3>Corsa</h3><p>${categorie.corsa.testo}</p>
-  </a>
-  <a class="t-cella t-gravel" href="${vai('gravel')}" data-cursore="Gravel">
-    <span class="orbita" aria-hidden="true"></span>
-    <img src="${base}assets/img/nuove/cannondale-topstone-carbon-1-axs-s.webp" alt="" loading="lazy">
-    <span class="chip">${conta('gravel')}</span><h3>Gravel</h3><p>${categorie.gravel.testo}</p>
-  </a>
-  <a class="t-cella t-mtb" href="${vai('mtb')}" data-cursore="MTB">
-    <img src="${img('cresta')}" alt="Salto in mountain bike su una cresta" loading="lazy">
-    <span class="chip">${conta('mtb')}</span><h3>MTB</h3><p>${categorie.mtb.testo}</p>
-  </a>
-  <a class="t-cella t-ebike" href="${vai('ebike')}" data-cursore="E-bike">
-    <img src="${base}assets/img/nuove/cannondale-moterra-lt-1-s.webp" alt="" loading="lazy">
-    <span class="chip">${conta('ebike')}</span><h3>E-bike</h3><p>${categorie.ebike.testo}</p>
-  </a>
+  ${[
+    ['corsa', 'Corsa', 'strada-curva', 'Gruppo di ciclisti su strada in curva'],
+    ['gravel', 'Gravel', 'gravel', 'Bici con manubrio da corsa su fondo sterrato'],
+    ['mtb', 'MTB', 'discesa-bosco', 'Discesa in mountain bike tra le radici di un bosco'],
+    ['ebike', 'E-bike', 'salita', 'Ciclista in salita su un sentiero di montagna']
+  ].map(([c, nome, foto, alt]) => `<a class="t-cella t-${c}" href="${vai(c)}" data-cursore="${nome}">
+    <img src="${img(foto + '-s')}" srcset="${img(foto + '-s')} 1400w, ${img(foto)} 2880w" sizes="(max-width:900px) 100vw, 50vw" alt="${alt}" loading="lazy">
+    <span class="chip">${conta(c)}</span><h3>${nome}</h3><p>${categorie[c].testo}</p>
+  </a>`).join('\n  ')}
 </section>
 
 ${trovaBici(base, dati, '03')}
