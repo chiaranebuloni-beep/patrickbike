@@ -632,3 +632,55 @@ form .btn{margin:10px 0 14px}
 .stacco{position:relative;z-index:1;display:flex;align-items:center;height:clamp(72px,9vw,144px);overflow:hidden;background:var(--nero);border-block:1px solid var(--linea)}
 .stacco i{display:block;flex:none;width:calc(100% + 420px);height:5px;background:repeating-linear-gradient(90deg,var(--rosso) 0 42px,transparent 42px 70px)}
 @media (max-width:700px){.stacco{height:56px}.stacco i{height:4px}}
+
+/* risultati al centro */
+.trova-idee{align-items:center;text-align:center;width:100%;max-width:860px;margin-inline:auto}
+.idee-gruppo{width:100%}
+.idee-gruppo header{justify-content:center;gap:18px}
+.idee{display:flex;justify-content:center}
+.idea{flex:0 1 calc((100% - 20px) / 3);min-width:0}
+.idea-testo{align-items:center;text-align:center}
+.trova-niente{display:flex;flex-direction:column;align-items:center;gap:16px;max-width:520px}
+.trova-niente h3{font-weight:850;font-size:clamp(30px,3.4vw,52px);line-height:.98;text-transform:uppercase;text-wrap:balance}
+.trova-niente p{font-size:15px;color:#47474b;text-wrap:balance}
+.trova-niente .azioni{justify-content:center;margin-top:6px}
+.trova-niente[hidden],.trova-niente [hidden],.trova-idee>.et[hidden],.idee-aiuto[hidden]{display:none}
+@media (max-width:700px){
+  .idee{flex-direction:column}
+  .idea{flex:none}
+  .idea-testo{align-items:flex-start;text-align:left}
+}
+
+/* domande piu' grandi (richiesta del 01/12/2026): le misure seguono l'altezza dello schermo */
+.trova{grid-template-columns:minmax(0,clamp(380px,34vw,520px)) minmax(0,1fr)}
+.trova-domande{gap:clamp(10px,2vh,20px);padding:clamp(18px,3vh,40px) clamp(20px,2.8vw,44px)}
+.trova-domande>*{max-width:432px}
+.trova-domande .et{font-size:12px}
+.trova-domande .titolo{font-size:clamp(40px,7.4vh,68px)}
+.trova legend{gap:10px;margin-bottom:clamp(5px,1vh,10px);font-size:clamp(14px,2vh,17px)}
+.trova legend b{width:clamp(22px,3.2vh,28px);height:clamp(22px,3.2vh,28px);font-size:13px}
+.terreno{gap:8px}
+.terreno button{gap:12px;padding:clamp(7px,1.45vh,15px) 14px;border-radius:6px}
+.terreno svg{width:clamp(24px,3.4vh,32px);height:clamp(24px,3.4vh,32px)}
+.terreno strong{font-size:clamp(20px,3vh,26px)}
+.altezza-numero{font-size:clamp(40px,7vh,64px)}
+.altezza-taglia{font-size:13px}
+.altezza-taglia strong{font-size:clamp(15px,2.2vh,19px)}
+.altezza input{height:28px}
+.altezza input::-webkit-slider-runnable-track{height:6px}
+.altezza input::-webkit-slider-thumb{width:26px;height:26px;margin-top:-10px;border-width:7px}
+.altezza input::-moz-range-track{height:6px}
+.altezza input::-moz-range-thumb{width:14px;height:14px;border-width:6px}
+.trova .pillole{gap:8px}
+.trova .pillole button{padding:clamp(6px,1.1vh,11px) 20px;font-size:clamp(15px,2.1vh,18px)}
+.trova-vai{font-size:clamp(17px,2.4vh,20px)}
+.trova-vai span{padding-block:clamp(10px,1.7vh,16px)}
+.trova-vai i{width:clamp(42px,6vh,54px);height:clamp(42px,6vh,54px)}
+.trova-domande .nota{font-size:12px}
+@media (max-width:900px){
+  .trova{grid-template-columns:minmax(0,1fr)}
+  .trova-domande>*{max-width:480px}
+  .trova-domande .titolo{font-size:clamp(44px,12vw,68px)}
+}
+@media (max-width:700px){.trova .pillole{width:auto;margin:0;padding:0;flex-wrap:wrap;overflow:visible}}
+@media (max-width:420px){.altezza-numero{font-size:44px}.terreno button{gap:8px;padding-inline:10px}.altezza-taglia strong{font-size:14px}}

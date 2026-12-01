@@ -158,6 +158,23 @@
         vuoto.textContent = tutte.length ? `Tra le ${nome} in elenco nessuna è della tua taglia.` : `Nessuna bici ${stato} in elenco per questa scelta: chiedici in negozio.`;
         if (!g.hidden) { esito.push(`${adatte.length} ${nome}`); mosse.push(...adatte.map(x => x.a)); }
       });
+      // se tra i gruppi scelti non c'e' nulla, un solo messaggio al centro
+      const niente = $('.trova-niente', trova), vuota = !mosse.length;
+      niente.hidden = !vuota;
+      $('.trova-idee>.et', trova).hidden = vuota;
+      $('.idee-aiuto', trova).hidden = vuota;
+      if (vuota) {
+        gruppi.forEach(g => g.hidden = true);
+        const nome = $(`[data-terreno="${scelta.terreno}"] strong`, trova).textContent;
+        const altro = scelta.stato === 'nuova' ? 'usata' : scelta.stato === 'usata' ? 'nuova' : '';
+        const altre = altro ? $$(`.idee-gruppo[data-gruppo="${altro}"] .idea`, trova).filter(a => a.dataset.cat === scelta.terreno && (altro === 'nuova' || (scarto(a.dataset.taglia, i) ?? 0) <= 1)).length : 0;
+        $('h3', niente).textContent = scelta.stato ? `${nome}: nessuna ${scelta.stato} per te` : `${nome}: niente in elenco per te`;
+        $('p', niente).textContent = 'Sul sito non c’è una bici che corrisponde. In negozio c’è altro.';
+        const passa = $('[data-passa]', niente);
+        passa.hidden = !altre;
+        if (altre) { passa.dataset.passa = altro; $('span', passa).textContent = altro === 'usata' ? 'Guarda le usate' : 'Guarda le nuove'; }
+        mosse.push(niente);
+      }
       $$('[data-terreno]', trova).forEach(b => b.setAttribute('aria-pressed', b.dataset.terreno === scelta.terreno));
       $$('button[data-stato]', trova).forEach(b => b.setAttribute('aria-pressed', b.dataset.stato === scelta.stato));
       if (!mostrate) return;
@@ -174,6 +191,7 @@
     });
     $$('[data-terreno]', trova).forEach(b => b.addEventListener('click', () => { scelta.terreno = b.dataset.terreno; applica(true); }));
     $$('button[data-stato]', trova).forEach(b => b.addEventListener('click', () => { scelta.stato = b.dataset.stato; applica(true); }));
+    $('[data-passa]', trova).addEventListener('click', e => { scelta.stato = e.currentTarget.dataset.passa; applica(true); });
     $('#altezza').addEventListener('input', e => { scelta.altezza = +e.target.value; applica(false); });
     scelta.altezza = +$('#altezza').value;
     applica(false);

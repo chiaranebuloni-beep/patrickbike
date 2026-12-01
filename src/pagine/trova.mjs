@@ -64,6 +64,14 @@ export function trovaBici(base, dati, numero) {
       <p class="et">[ Le nostre idee per te ]</p>
       ${gruppo(base, 'nuova', 'Nuove', 'bici.html', dati.nuove)}
       ${gruppo(base, 'usata', 'Usate', 'usato.html', dati.usate)}
+      <div class="trova-niente" hidden>
+        <h3></h3>
+        <p></p>
+        <div class="azioni">
+          <button type="button" class="btn pieno" data-passa hidden><span></span><i>${freccia}</i></button>
+          <a class="btn scuro" href="tel:${dati.negozio.telLink}"><span>Chiamaci</span><i>${freccia}</i></a>
+        </div>
+      </div>
       <p class="idee-aiuto">Non ti convince? <a href="tel:${dati.negozio.telLink}">Chiamaci: ${dati.negozio.tel}</a></p>
     </div>
   </div>
