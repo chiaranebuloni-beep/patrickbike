@@ -1,0 +1,9 @@
+node_modules/
+sito/
+originali-hd/
+.DS_Store
+.vercel
+.env*
+CLAUDE.md
+.claude/
+originali/assistenza.jpg
