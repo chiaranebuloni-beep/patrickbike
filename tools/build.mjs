@@ -17,7 +17,7 @@ const dati = {
 
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(`${OUT}/assets/font`, { recursive: true });
-fs.cpSync('src/static', `${OUT}/assets`, { recursive: true });
+fs.cpSync('src/static', `${OUT}/assets`, { recursive: true, filter: f => !/foto[\\/](salto|cresta)(-s)?\.webp$/.test(f) });
 fs.copyFileSync('src/stile.css', `${OUT}/assets/stile.css`);
 fs.copyFileSync('src/app.js', `${OUT}/assets/app.js`);
 for (const f of ['gsap/dist/gsap.min.js', 'gsap/dist/ScrollTrigger.min.js', 'lenis/dist/lenis.min.js'])

@@ -563,3 +563,4 @@ form .btn{margin:10px 0 14px}
   .due{grid-template-columns:minmax(0,1fr)}
 }
 .t-cella .chip{background:rgba(13,13,14,.72);border-color:transparent;color:#fff}
+@media (max-width:700px){.apertura>img[src$="trasmissione-corsa.webp"]{object-position:68% 50%}}

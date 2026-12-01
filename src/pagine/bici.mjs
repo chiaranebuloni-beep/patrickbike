@@ -4,7 +4,7 @@ export function elenco(base, dati, usato) {
   const lista = usato ? dati.usate : dati.nuove;
   const cats = Object.keys(dati.categorie).filter(c => usato || lista.some(b => b.cat === c));
   const marche = [...new Set(lista.map(b => b.marca))].sort();
-  const foto = usato ? 'strada-gruppo' : 'salto';
+  const foto = usato ? 'strada-gruppo' : 'trasmissione-corsa';
   const corpo = `
 <section class="apertura">
   <img src="${base}assets/img/foto/${foto}.webp" alt="" fetchpriority="high">

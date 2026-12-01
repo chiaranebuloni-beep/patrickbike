@@ -14,13 +14,6 @@
   "pagina": "https://commons.wikimedia.org/wiki/File:Mardis_cyclistes_de_Lachine_2016_IMG_8601_(27005172533).jpg"
  },
  {
-  "nome": "salto",
-  "titolo": "Free-ride",
-  "autore": "Pdemille",
-  "licenza": "CC0",
-  "pagina": "https://commons.wikimedia.org/wiki/File:Free-ride.jpg"
- },
- {
   "nome": "discesa-strada",
   "titolo": "Grand prix cycliste de Québec 13",
   "autore": "Letartean",
@@ -61,5 +54,12 @@
   "autore": "TRAILSOURCE.COM",
   "licenza": "CC BY 2.0",
   "pagina": "https://commons.wikimedia.org/wiki/File:Mountain_Biking_In_Lenzerheide,_Switzerland_-_29591826245.jpg"
+ },
+ {
+  "nome": "trasmissione-corsa",
+  "titolo": "LOOK 675 with Shimano Di2 9070 and Enve 3.4 with DT Swiss 240s (8736775666)",
+  "autore": "Glory Cycles from Greenville, SC , USA",
+  "licenza": "CC BY 2.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:LOOK_675_with_Shimano_Di2_9070_and_Enve_3.4_with_DT_Swiss_240s_(8736775666).jpg"
  }
 ]
