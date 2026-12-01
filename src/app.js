@@ -341,10 +341,8 @@
   entra('.marca');
   entra('.specifiche li');
   entra('.visita-griglia>div');
-  entra('.valori div');
   entra('.controllo li');
   $$('.mirino-bici').length && gsap.from('.mirino-bici', { scale: 0, duration: .5, stagger: .1, ease: 'back.out(3)', scrollTrigger: { trigger: '.cavalletto-foto', start: 'top 70%' } });
-  $$('.ruota').forEach((r, i) => gsap.fromTo(r, { rotation: 0 }, { rotation: i % 2 ? 300 : 360, ease: 'none', scrollTrigger: { trigger: '.valori', start: 'top bottom', end: 'bottom top', scrub: .5 } }));
 
   /* la mezzeria tra le sezioni scorre insieme alla pagina */
   $$('.stacco i').forEach(i => gsap.fromTo(i, { x: 0 }, { x: -210, ease: 'none', scrollTrigger: { trigger: i.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }));

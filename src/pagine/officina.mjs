@@ -13,14 +13,6 @@ export const PARTI = [
   { id: 'sella', nome: 'Sella e posizione', x: 33, y: 6, segnali: ['Fastidi a ginocchia, schiena o mani', 'Reggisella che scende o si blocca', 'Sella consumata o storta'] }
 ];
 
-const ruota = () => {
-  const raggi = Array.from({ length: 24 }, (_, i) => {
-    const a = i / 24 * Math.PI * 2, b = a + (i % 2 ? .85 : -.85);
-    return `M${(100 + 12 * Math.cos(b)).toFixed(1)} ${(100 + 12 * Math.sin(b)).toFixed(1)}L${(100 + 80 * Math.cos(a)).toFixed(1)} ${(100 + 80 * Math.sin(a)).toFixed(1)}`;
-  }).join('');
-  return `<svg class="ruota" viewBox="0 0 200 200" aria-hidden="true"><circle class="gomma" cx="100" cy="100" r="91"/><circle class="cerchio" cx="100" cy="100" r="80"/><path class="raggi" d="${raggi}"/><circle class="mozzo" cx="100" cy="100" r="13"/><circle class="perno" cx="100" cy="100" r="4"/><path class="valvola" d="M100 20v13"/></svg>`;
-};
-
 export function officina(base, dati) {
   const n = dati.negozio;
   const m = dati.misure['cannondale-moterra-lt-1'];
@@ -85,21 +77,19 @@ ${stacco}
 <section class="banco">
   <div class="banco-foto"><img src="${base}assets/img/foto/trasmissione.webp" alt="Primo piano di pignoni, catena e cambio di una bici da corsa" loading="lazy"><div class="griglia-linee" aria-hidden="true"></div></div>
   <div class="banco-testo">
-    ${etichetta('Al banco')}
-    <h2 class="titolo">Patrick<br>e Ugo</h2>
-    <p>Mettono a tua completa disposizione la passione, la competenza professionale, la pazienza e la cortesia.</p>
+    ${etichetta('Dentro l’officina')}
+    <h2 class="titolo">Cosa succede<br>alla tua bici</h2>
+    <p>Si guarda la bici intera, non solo il pezzo che fa rumore. Poi si lavora, si prova e si riconsegna.</p>
     <ol class="passi">
-      <li><b>1</b><span><strong>Chiama o scrivi.</strong> Racconta cosa succede alla tua bici.</span></li>
-      <li><b>2</b><span><strong>Portala a Lavis.</strong> ${n.via}.</span></li>
-      <li><b>3</b><span><strong>Torna in sella.</strong> La ritiri in negozio.</span></li>
+      ${[
+        ['Controllo', 'Telaio, ruote, freni, trasmissione e serraggi: si capisce cosa serve.'],
+        ['Intervento', 'Regolazioni, pulizia e sostituzione delle parti consumate.'],
+        ['Prova', 'Frenata, cambio e rumori si verificano prima di chiudere il lavoro.'],
+        ['Ritiro', 'La bici torna da te in negozio, pronta a ripartire.']
+      ].map(([t, d], i) => `<li><b>${String(i + 1).padStart(2, '0')}</b><span><strong>${t}.</strong> ${d}</span></li>`).join('')}
     </ol>
+    <div class="azioni">${bottone(`tel:${n.telLink}`, 'Chiama l’officina', 'pieno')}</div>
   </div>
-</section>
-
-${stacco}
-
-<section class="valori" aria-label="Come lavoriamo">
-  ${['Passione', 'Competenza', 'Pazienza', 'Cortesia'].map(v => `<div>${ruota()}<h2>${v}</h2></div>`).join('')}
 </section>
 
 ${stacco}
@@ -128,5 +118,5 @@ ${stacco}
 ${stacco}
 
 ${sezioneVisita(base, dati)}`;
-  return { titolo: 'Officina e assistenza bici a Lavis · Patrick Bike', descrizione: 'Assistenza biciclette a Lavis, Trento: freni, trasmissione, ruote, e-bike. In officina ci sono Patrick e Ugo.', corpo };
+  return { titolo: 'Officina e assistenza bici a Lavis · Patrick Bike', descrizione: 'Assistenza biciclette a Lavis, Trento: controlli, freni, trasmissione, ruote ed e-bike nell’officina di Patrick Bike.', corpo };
 }
