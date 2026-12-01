@@ -36,7 +36,7 @@ export default function home(base, dati) {
   </svg>
   <span class="punto punto-a" aria-hidden="true"></span><span class="punto punto-b" aria-hidden="true"></span>
   <div class="eroe-alto"><span>[ Lavis · Trentino ]</span><span>[ Corsa · Gravel · MTB · E-bike ]</span><span>[ ${negozio.lat.toFixed(3)}° N ${negozio.lon.toFixed(3)}° E ]</span></div>
-  <h1 class="eroe-titolo"><span class="riga"><span data-adatta>Alzati</span></span><span class="riga"><span data-adatta>sui pedali</span></span></h1>
+  <h1 class="eroe-titolo"><span class="riga"><span data-adatta>La strada</span></span><span class="riga"><span data-adatta>ti chiama</span></span></h1>
   <div class="eroe-basso">
     <p>Negozio e officina a Lavis.<br>Bici nuove e usate, scelte con chi ha corso davvero.</p>
     <a class="cella" href="${base}bici.html"><b>Bici nuove</b><i class="tondo">${freccia}</i></a>
